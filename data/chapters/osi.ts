@@ -1,0 +1,11 @@
+import type { ChapterContent } from '@/data/types';
+import { diagram,tcp } from './helpers';
+export const osi:ChapterContent={
+ lead:'Suivre les données couche par couche et reconnaître ce que chaque équipement examine.',
+ explanation:['De la couche 7 à la couche 1, OSI distingue application, présentation, session, transport, réseau, liaison de données et physique. Application : service réseau ; présentation : représentation des données ; session : organisation de l’échange logique.','Transport : échanges de bout en bout (TCP ou UDP). Réseau : adressage logique et chemin (IP). Liaison : trames sur le lien (Ethernet). Physique : bits et signaux sur le support.','Mettre une lettre dans une enveloppe aide à comprendre l’encapsulation. En descendant, on passe des données au segment TCP ou datagramme UDP, au paquet IP, à la trame du lien, puis aux bits. Le modèle TCP/IP à quatre couches regroupe les fonctions hautes dans « application » et les deux couches basses dans « accès réseau » : ce n’est pas une correspondance exacte.'],
+ topology:diagram('Encapsulation simplifiée','Les en-têtes successifs servent à des fonctions différentes.',['Application','données'],['Transport','segment / datagramme'],['IP','paquet'],['Ethernet','trame'],['Support','bits']),
+ commands:[],config:{intro:'En mode Simulation de Packet Tracer, préparez deux PC sur un même switch, adresses 192.0.2.10/24 et 192.0.2.20/24. Envoyez un ping et ouvrez les détails de la PDU. Pour observer TCP, comparez ensuite avec un échange HTTP vers un serveur de TP sur le même LAN.'},
+ verification:['Repérez séparément les adresses MAC et IP dans les détails de la trame.','Un ping IPv4 utilise ICMP : ne cherchez pas de ports TCP ou UDP dans la requête. Comparez avec le segment TCP du trafic HTTP.'],
+ troubleshooting:['Si la simulation ne montre rien, vérifiez les filtres de protocoles et que le lien est actif.','Si seul ARP apparaît au départ, avancez la simulation pour observer le paquet IP après la résolution locale.'],
+ exam:['Un switch L2 transfère normalement selon la MAC ; un routeur décide selon l’IP de destination.','La trame peut changer au passage du routeur alors que l’adresse IP de destination reste normalement la même hors traduction.'],references:[tcp],
+};

@@ -1,0 +1,12 @@
+import type { ChapterContent } from '@/data/types';
+export const reseaux: ChapterContent = {
+  lead:'Identifier les équipements, distinguer LAN et WAN et lire une topologie simple.',
+  explanation:['Un réseau relie des équipements pour échanger des données. Un LAN couvre un espace limité, par exemple une salle ou un bâtiment. Un WAN relie des zones éloignées. Un MAN couvre typiquement une zone métropolitaine.','Le commutateur relie les appareils d’un LAN et dirige les trames selon leurs adresses MAC. Le routeur relie des réseaux IP. Un point d’accès relie des stations Wi-Fi au réseau. Le pare-feu applique la politique de filtrage.','Une étoile s’organise autour d’un équipement central ; un bus partage un même support ; un anneau forme une boucle ; un maillage offre plusieurs chemins. Imaginez le switch comme le tri d’un immeuble et le routeur comme l’aiguillage entre quartiers.'],
+  topology:{label:'Deux LAN reliés par un routeur',nodes:[{label:'PC A',note:'LAN A'},{label:'Switch A'},{label:'Routeur',note:'Deux réseaux'},{label:'Switch B'},{label:'PC B',note:'LAN B'}],caption:'Chaque PC rejoint son switch. Le routeur a une interface dans chacun des LAN.'},
+  commands:[],
+  config:{intro:'Dans Packet Tracer, reliez PC A à Switch A, puis Switch A au routeur. Reproduisez ce segment de l’autre côté. Ne configurez pas encore les adresses : le but est d’identifier les connexions physiques.'},
+  verification:['Vérifiez une à une les liaisons et leurs extrémités dans la vue logique.','Repérez les deux interfaces différentes qui réunissent les LAN A et B au routeur. La présence d’un lien ne suffit pas pour conclure que le routage IP fonctionne.'],
+  troubleshooting:['Ne confondez pas switch et hub : un hub répète les signaux à ses autres ports, un switch prend des décisions de transfert.','Un point d’accès seul ne remplace pas automatiquement un routeur. Un boîtier domestique peut néanmoins regrouper les deux fonctions.'],
+  exam:['La différence LAN/WAN tient à l’étendue et au rôle de liaison, pas à un nombre fixe d’appareils.','Distinguez la disposition physique des câbles et le chemin logique des données.'],
+  references:[{name:'Cisco, What Is Computer Networking?',url:'https://www.cisco.com/site/us/en/learn/topics/networking/what-is-computer-networking.html'},{name:'Cisco, What Is Network Switching?',url:'https://www.cisco.com/site/us/en/learn/topics/networking/what-is-network-switching.html'}],
+};

@@ -1,0 +1,15 @@
+import Link from 'next/link';
+import { ArrowDownRight, ArrowRight, BookOpen, FlaskConical, Layers, ListChecks, Network, Route, ShieldCheck, Terminal } from 'lucide-react';
+import { available, chapters, chapterCommandCount, levels } from '@/data/chapters';
+import { buttonClass } from '@/components/ui/button';
+import { labs } from '@/data/labs';
+import { questionCount } from '@/data/quiz';
+import HeroTerminal from '@/components/HeroTerminal';
+import { Resume } from '@/components/StudyControls';
+const levelIcons=[Network,Layers,Route,ShieldCheck];
+export default function Home(){const metrics=[{value:`${available.length} / ${chapters.length}`,label:'Chapitres disponibles',Icon:BookOpen},{value:String(chapterCommandCount),label:'Commandes détaillées',Icon:Terminal},{value:String(labs.length),label:'Travaux pratiques',Icon:FlaskConical},{value:String(questionCount),label:'Questions de révision',Icon:ListChecks}];return <>
+  <section className="hero"><div className="hero-copy"><p className="eyebrow"><span className="pulse-dot"/> PRÉPARATION BTS <span className="eyebrow-year">/ 2026–2027</span></p><h1>Cisco de <span>A à Z<span className="brand-dot">.</span></span></h1><p className="intro">Comprenez les réseaux, pratiquez les commandes IOS et avancez à votre rythme jusqu’au projet final BTS.</p><div className="hero-actions"><Link className={buttonClass('primary')} href="/parcours">Commencer le parcours <ArrowRight size={16} aria-hidden="true"/></Link><Resume first={available[0].slug} valid={available.map(c=>c.slug)}/></div></div><div className="hero-lab"><HeroTerminal/><Link className="soft-link" href="/simulateur">Ouvrir le simulateur IOS <ArrowRight size={16} aria-hidden="true"/></Link></div></section>
+  <div className="metrics" aria-label="Contenu disponible">{metrics.map(({value,label,Icon})=><div className="metric" key={label}><Icon size={18} aria-hidden="true"/><div><strong>{value}</strong><span>{label}</span></div></div>)}</div>
+  <section className="home-levels" aria-labelledby="levels"><header><div><p className="eyebrow">01–04 / PLAN D’ÉTUDE</p><h2 id="levels">Quatre niveaux, un parcours.</h2></div><Link className="soft-link" href="/parcours">Voir les {chapters.length} chapitres <ArrowDownRight size={17} aria-hidden="true"/></Link></header><div className="level-grid">{levels.map((level,i)=>{const Icon=levelIcons[i];const qty=chapters.filter(c=>c.level===level.level&&c.content).length;return <Link key={level.id} className={`level-card tone-${level.id}`} href={`/parcours#${level.id}`}><div className="level-card-top"><span className="level-icon"><Icon size={20} aria-hidden="true"/></span><span>NIVEAU 0{i+1}</span></div><h3>{level.title}</h3><p>{level.description}</p><div className="level-card-end"><span>{qty} / {level.range[1]-level.range[0]+1} publiés</span><ArrowRight size={16} aria-hidden="true"/></div></Link>;})}</div></section>
+  <aside className="callout practice-note"><strong>À faire en laboratoire.</strong> Testez chaque commande dans Packet Tracer sur votre topologie avant de l’apprendre. La disponibilité peut varier selon le modèle et la version d’IOS.</aside>
+</>;}

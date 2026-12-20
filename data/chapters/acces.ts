@@ -1,0 +1,22 @@
+import type { ChapterContent } from '@/data/types';
+import { all,basics,command,diagram,ref } from './helpers';
+const ssh=(id:string,text:string,description:string,details:string,mode='(config)#',extra:Parameters<typeof command>[6]={})=>command(`ssh-${id}`,text,mode,all,description,details,extra);
+export const acces:ChapterContent={
+ lead:'Comprendre pourquoi on préfère SSH à Telnet et vérifier un accès de gestion sur un réseau de TP.',
+ explanation:['Telnet n’apporte pas le chiffrement de la session dont on a besoin pour l’administration. SSH protège le transport ; vérifiez toujours l’identité du serveur avant d’accepter sa clé.','Une session distante utilise une ligne VTY. Elle dépend d’une adresse de gestion joignable, d’un serveur SSH actif, d’une politique VTY et d’une authentification autorisée.','Utilisez la console pour la mise en place initiale. Gardez une session console ouverte pendant le test pour éviter de vous retrouver sans accès.'],
+ topology:diagram('Poste d’administration sur un LAN de TP','L’accès SSH est testé depuis un poste autorisé, sur un réseau isolé.',['Poste autorisé','192.0.2.10'],['LAN de gestion','192.0.2.0/24'],['Routeur de TP','192.0.2.1']),
+ commands:[
+ ssh('domain','ip domain-name labo.example','Configure le domaine local de l’équipement.','Donnez aussi un hostname avant la génération de clés, selon le guide du modèle.',undefined,{versionNote:'Certains IOS XE documentent ip domain name, sans trait d’union.'}),
+ ssh('key','crypto key generate rsa general-keys modulus 2048','Génère une paire de clés RSA pour le serveur.','Utilisez la politique de clés de votre établissement. Dans le TP, cette commande sert à initialiser le serveur SSH, pas à manipuler ni à communiquer une clé privée.',undefined,{versionNote:'Packet Tracer ou certains IOS présentent un dialogue après crypto key generate rsa. Les tailles et options disponibles dépendent de l’image.'}),
+ ssh('user','username etudiant secret REMPLACER-SECRET-TP','Crée un compte local de TP.','Remplacez la valeur par un secret propre au laboratoire avant saisie.',undefined,{syntax:'username nom secret secret',warnings:['Ne publiez ni mot de passe réel ni sortie sensible.']}),
+ ssh('v2','ip ssh version 2','Configure SSH version 2.','Contrôlez l’état avec show ip ssh.',undefined,{verify:'show ip ssh',versionNote:'Certaines versions récentes n’offrent plus SSHv1 ; la disponibilité de la commande dépend de la version.'}),
+ ssh('local','login local','Utilise la base locale pour cette ligne.','Cette méthode concerne un équipement de TP sans politique AAA existante.','(config-line)#'),
+ ssh('transport','transport input ssh','Autorise seulement SSH en entrée sur la ligne.','Appliquez la politique à toutes les VTY concernées et testez avant de fermer la console.','(config-line)#'),
+ ssh('status','show ip ssh','Affiche l’état et la version du serveur SSH.','La présence d’un serveur configuré ne prouve pas que l’authentification fonctionne.','#'),
+ ssh('sessions','show ssh','Affiche les sessions SSH actives.','Ouvrez une session de test autorisée pour distinguer état serveur et sessions réelles.','#'),
+ ],
+ config:{intro:'Routeur de TP déjà adressé. Depuis la console, remplacez le secret d’exemple, adaptez la plage VTY et vérifiez la syntaxe indiquée par le modèle avant de générer la clé.',code:'configure terminal\nhostname R-BTS\nip domain-name labo.example\nusername etudiant secret REMPLACER-SECRET-TP\ncrypto key generate rsa general-keys modulus 2048\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nend\nshow ip ssh'},
+ verification:['Contrôlez la version et l’état SSH, puis ouvrez une session depuis le poste autorisé et observez show ssh.','En dehors du TP, vérifiez la politique AAA et toutes les lignes ; ne remplacez pas une configuration existante au hasard.'],
+ troubleshooting:['Si SSH n’est pas actif, vérifiez le modèle, l’image, le nom, le domaine et la présence d’une clé de serveur.','Si la connexion échoue, vérifiez d’abord la joignabilité IP depuis le poste de gestion, puis la ligne VTY et l’authentification.'],
+ exam:['Transport SSH ne crée ni utilisateur ni route ; chacune de ces conditions se vérifie séparément.','Un switch L2 utilise une interface VLAN de gestion appropriée et éventuellement ip default-gateway pour joindre un autre réseau ; évitez VLAN 1 comme choix par défaut en production.'],references:[ref('Configure SSH on Routers','https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh.html'),basics],
+};
