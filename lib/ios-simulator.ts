@@ -67,3 +67,8 @@ export function run(s:SimState,input:string):{state:SimState;output:string}{
  }
  return bad();
 }
+
+export function labDevice(hostname:string,router:boolean):SimState {
+ const blank=initial();
+ return {...blank,running:router?{hostname,vlans:{},ports:[0,1].map(i=>({name:`GigabitEthernet0/${i}`,up:false,vlan:0,style:'routed'}))}:{...blank.running,hostname}};
+}

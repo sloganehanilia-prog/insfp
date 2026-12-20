@@ -1,10 +1,11 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import SearchDialog from '@/components/SearchDialog';
 import { usePathname } from 'next/navigation';
-import { BookOpen, FlaskConical, House, ListChecks, Map, Menu, Moon, Network, PanelLeftClose, Sun, Terminal, X } from 'lucide-react';
+import { BookOpen, Calculator, ClipboardList, FlaskConical, House, ListChecks, Map, Menu, Moon, Network, PanelLeftClose, Sun, Terminal, X } from 'lucide-react';
 
-const links = [{ href: '/', label: 'Accueil', Icon: House }, { href: '/parcours', label: 'Parcours', Icon: Map }, { href: '/simulateur', label: 'Simulateur', Icon: Terminal }, {href:'/labs',label:'Travaux pratiques',Icon:FlaskConical},{href:'/quiz',label:'Quiz et examen',Icon:ListChecks}];
+const links = [{ href: '/', label: 'Accueil', Icon: House }, { href: '/parcours', label: 'Parcours', Icon: Map }, { href: '/simulateur', label: 'Simulateur', Icon: Terminal }, {href:'/labs',label:'Travaux pratiques',Icon:FlaskConical},{href:'/quiz',label:'Quiz et examen',Icon:ListChecks},{href:'/outils',label:'Outils d’adressage',Icon:Calculator},{href:'/revision',label:'Révision',Icon:ClipboardList}];
 export default function Shell({children}: {children: React.ReactNode}) {
   const path = usePathname();
   const [collapsed, setCollapsed] = useState(false);
@@ -26,7 +27,7 @@ export default function Shell({children}: {children: React.ReactNode}) {
       <header className="topbar">
         <span className="top-label"><span aria-hidden="true" className="pulse-dot"/> Plateforme de révision BTS</span>
         <Link className="brand mobile-brand" href="/" onClick={() => setMobile(false)}><span className="brand-icon"><Network size={19} aria-hidden="true"/></span><strong>INSFP<span className="brand-dot">.</span></strong></Link>
-        <div className="top-controls"><button className="icon-button" type="button" aria-label="Changer le thème clair ou sombre" onClick={toggleTheme}><Sun className="sun-icon" size={20} aria-hidden="true"/><Moon className="moon-icon" size={19} aria-hidden="true"/></button>
+        <div className="top-controls"><SearchDialog/><button className="icon-button" type="button" aria-label="Changer le thème clair ou sombre" onClick={toggleTheme}><Sun className="sun-icon" size={20} aria-hidden="true"/><Moon className="moon-icon" size={19} aria-hidden="true"/></button>
         <button className="icon-button menu-toggle" type="button" aria-expanded={mobile} aria-controls="mobile-nav" aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setMobile(!mobile)}>{mobile ? <X size={20} aria-hidden="true"/> : <Menu size={20} aria-hidden="true"/>}</button></div>
       </header>
       <nav id="mobile-nav" className="mobile-nav" hidden={!mobile} aria-label="Navigation mobile" onKeyDown={(event) => { if (event.key === 'Escape') { setMobile(false); document.querySelector<HTMLButtonElement>('.menu-toggle')?.focus(); } }}>{links.map(({href,label,Icon}) => <Link onClick={() => setMobile(false)} key={href} className="nav-item" href={href} aria-current={path===href ? 'page' : undefined}><Icon size={19} aria-hidden="true"/>{label}</Link>)}</nav>

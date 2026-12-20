@@ -1,6 +1,6 @@
 # INSFP 2026/2027 | Cisco de A à Z
 
-Application de révision en français pour le BTS réseaux. Version 0.5 (phases 1 à 9) : accueil et parcours en quatre niveaux, avec 37 cours publiés. L’aperçu de l’accueil mène au simulateur IOS : il modélise quelques modes, VLAN et interfaces sans accéder au réseau. Les configurations et sauvegardes de ce simulateur sont limitées à la session ouverte. 22 fiches de travaux pratiques, 10 questions par chapitre et un examen blanc chronométré avec correction et historique local. Les fichiers de topologie Packet Tracer ne sont pas fournis. Les outils d’adressage paraîtront dans une version suivante. Ce site pédagogique n’est pas une certification Cisco ou un programme officiel de l’INSFP.
+Application de révision en français pour le BTS réseaux. Version 0.7 : cours, maquette interactive, ateliers, révision et outils : accueil et parcours en quatre niveaux, avec 37 cours publiés. L’aperçu de l’accueil mène au simulateur IOS : il modélise quelques modes, VLAN et interfaces sans accéder au réseau. La maquette `/simulateur/topologie` ajoute deux PC, deux commutateurs et un routeur sélectionnables. Les pings modélisés dépendent des liens, adresses, passerelles et réglages des ports. Ni IOS réel, ni topologie libre, ni Packet Tracer complet. Les configurations et sauvegardes de ces simulateurs sont limitées à la session ouverte. 22 fiches de travaux pratiques, 10 questions par chapitre et un examen blanc chronométré avec correction et historique local. Les fichiers de topologie Packet Tracer ne sont pas fournis. Les cinq outils couvrent IPv4, VLSM, wildcard ACL, binaire/décimal/hexadécimal et IPv6. Recherchez un chapitre ou une commande avec Ctrl+K (⌘+K sur Mac). Ce site pédagogique n’est pas une certification Cisco ou un programme officiel de l’INSFP.
 
 ## Démarrage local
 
@@ -38,3 +38,11 @@ Sources : [Next.js sur Vercel](https://vercel.com/docs/frameworks/full-stack/nex
 ## Contenu et exemples
 
 Le catalogue est dans `data/chapters/index.ts`. Chaque cours publié est dans un fichier TypeScript. Testez les exemples dans Packet Tracer sur une topologie isolée et sur le modèle d’équipement prévu. La syntaxe et les fonctions peuvent varier selon le modèle et la version d’IOS. Les sources Cisco de chaque chapitre sont listées sur sa page.
+
+## Installation Web et vérifications
+
+Sur le site déployé en HTTPS, les navigateurs compatibles peuvent proposer une installation après chargement. La lecture hors ligne se limite aux pages déjà chargées et effectivement mises en cache ; les pages non consultées affichent une page hors connexion. Les liens externes et la mise en cache complète du site ne sont pas disponibles hors ligne. Le service worker n’est pas actif en mode développement.
+
+Après `npm run build`, `npm run lighthouse` lance un audit mobile de l’accueil via Chromium local. Les mesures dépendent de la machine et ne constituent pas un résultat de production Vercel. Lancez `npx playwright install chromium` auparavant. Les scénarios navigateur sont dans `tests/`.
+
+Cette version publie 37 chapitres et 232 chaînes de commandes distinctes. Les guides Cisco servent de références ; les exemples n’ont pas été exécutés sur du matériel ou dans Packet Tracer. Le seuil de 300 commandes du cahier des charges n’est pas atteint dans cette version.

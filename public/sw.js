@@ -1,0 +1,12 @@
+/* Only static, same-origin educational pages and their public assets. */
+const KEY='insfp-offline-v1';
+const OFFLINE='/hors-ligne';
+const allowed=(path)=>path==='/'||/^\/(?:chapitre|quiz|labs)(?:\/[a-z0-9-]+)?$/.test(path)||/^\/(?:parcours|simulateur(?:\/topologie)?|outils|revision|favoris|progression|glossaire|depannage|cheatsheets|a-propos|examen|hors-ligne)$/.test(path);
+self.addEventListener('install',event=>event.waitUntil(caches.open(KEY).then(c=>c.addAll([OFFLINE,'/pwa-192.png','/pwa-512.png'])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('insfp-offline-')&&k!==KEY).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('message',event=>{if(event.data?.type!=='CACHE_CURRENT')return;const url=new URL(event.source?.url??self.location.origin);if(url.origin!==self.location.origin||!allowed(url.pathname))return;event.waitUntil((async()=>{try{const response=await fetch(url.pathname,{headers:{Accept:'text/html'}});const cache=await caches.open(KEY);if(response.ok&&response.headers.get('content-type')?.includes('text/html'))await cache.put(url.pathname,response);const assets=Array.isArray(event.data.assets)?event.data.assets.filter(path=>typeof path==='string'&&/^\/_next\/static\/[a-zA-Z0-9_./-]+$/.test(path)&&!path.includes('..')).slice(0,24):[];await Promise.allSettled(assets.map(async(path)=>{if(!await cache.match(path)){const item=await fetch(path);if(item.ok)await cache.put(path,item);}}));}catch{/* Offline already. */}})());});
+self.addEventListener('fetch',event=>{
+ const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin||url.search)return;
+ if(req.mode==='navigate'&&allowed(url.pathname)){event.respondWith((async()=>{const cache=await caches.open(KEY);try{const res=await fetch(req);if(res.ok&&res.headers.get('content-type')?.includes('text/html'))await cache.put(url.pathname,res.clone());return res;}catch{return (await cache.match(url.pathname))||(await cache.match(OFFLINE))||new Response('Hors connexion',{status:503});}})());return;}
+ if(url.pathname.startsWith('/_next/static/')||/^\/pwa-(192|512)\.png$/.test(url.pathname)||url.pathname==='/icon.svg')event.respondWith((async()=>{const cache=await caches.open(KEY);const entry=await cache.match(req);if(entry)return entry;const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;})());
+});
